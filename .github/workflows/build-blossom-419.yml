@@ -43,6 +43,16 @@ jobs:
             CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- \
             stock_defconfig
 
+          # The stock camera list references a missing hi556_ii driver directory.
+          # Keep the kernel tree untouched and omit optional camera sensor entries
+          # only in this CI-generated config so Kbuild can produce vmlinux/Module.symvers.
+          blossom/scripts/config --file blossom/.config --set-str CUSTOM_KERNEL_IMGSENSOR ""
+          make -C blossom ARCH=arm64 \
+            CC=clang-14 LD=ld.lld-14 AR=llvm-ar-14 NM=llvm-nm-14 \
+            OBJCOPY=llvm-objcopy-14 STRIP=llvm-strip-14 \
+            CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- \
+            olddefconfig
+
           echo "=== Kernel configuration ==="
           grep -E '^(CONFIG_(MODULES|MODVERSIONS|KPROBES|KALLSYMS|KALLSYMS_ALL|EXT4_FS|SECURITY_SELINUX|LTO_CLANG))=' blossom/.config || true
 
