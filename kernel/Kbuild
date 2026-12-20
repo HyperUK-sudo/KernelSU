@@ -185,8 +185,8 @@ KSU_PACKAGE_NAME ?= com.daniccimo.kernelsu
 else
 KSU_PACKAGE_NAME ?= com.daniccimo.kernelsu
 endif
-KSU_EXPECTED_SIZE := 0x38A
-KSU_EXPECTED_HASH := 9dfb9e35cc90314c500bcdf50d8402cb75894f4fa64bd3c5848b590d9f723151
+KSU_EXPECTED_SIZE ?= 0x38A
+KSU_EXPECTED_HASH ?= 9dfb9e35cc90314c500bcdf50d8402cb75894f4fa64bd3c5848b590d9f723151
 
 $(info -- KernelSU Manager package name: $(KSU_PACKAGE_NAME))
 $(info -- KernelSU Manager signature size: $(KSU_EXPECTED_SIZE))
