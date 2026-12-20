@@ -41,7 +41,7 @@ jobs:
             CC=clang-14 LD=ld.lld-14 AR=llvm-ar-14 NM=llvm-nm-14 \
             OBJCOPY=llvm-objcopy-14 STRIP=llvm-strip-14 \
             CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- \
-            stock_defconfig
+            blossom_defconfig
 
           # The stock camera list references a missing hi556_ii driver directory.
           # Keep the kernel tree untouched and omit optional camera sensor entries
@@ -58,7 +58,7 @@ jobs:
 
           for option in CONFIG_MODULES CONFIG_KPROBES CONFIG_KALLSYMS CONFIG_EXT4_FS; do
             grep -q "^${option}=y$" blossom/.config || {
-              echo "::error::Required kernel option ${option}=y is missing from stock_defconfig"
+              echo "::error::Required kernel option ${option}=y is missing from blossom_defconfig"
               exit 1
             }
           done
