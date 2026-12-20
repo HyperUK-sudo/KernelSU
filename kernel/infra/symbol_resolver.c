@@ -393,14 +393,14 @@ void __init ksu_init_symbol_resolver()
      */
     ret = register_kprobe(&kp);
     if (ret) {
-        pr_err("failed to resolve kallsyms_lookup_name via kprobe: %d\\n", ret);
+        pr_err("failed to resolve kallsyms_lookup_name via kprobe: %d\n", ret);
         return;
     }
     ksu_kallsyms_lookup_name_fn = (void *)kp.addr;
     unregister_kprobe(&kp);
 
     if (!ksu_kallsyms_lookup_name_fn) {
-        pr_err("kallsyms_lookup_name address is null\\n");
+        pr_err("kallsyms_lookup_name address is null\n");
         return;
     }
 
@@ -408,15 +408,15 @@ void __init ksu_init_symbol_resolver()
     kallsyms_on_each_symbol_fn =
         (void *)ksu_kallsyms_lookup_name_fn("kallsyms_on_each_symbol");
     if (!ksu_kallsyms_lookup_fn)
-        pr_warn("kallsyms_lookup not found!\\n");
+        pr_warn("kallsyms_lookup not found!\n");
     if (!kallsyms_on_each_symbol_fn)
-        pr_warn("kallsyms_on_each_symbol not found!\\n");
+        pr_warn("kallsyms_on_each_symbol not found!\n");
 
 #if HAVE_ON_EACH_MATCH_SYMBOL
     kallsyms_on_each_match_symbol_fn =
         (void *)ksu_kallsyms_lookup_name_fn("kallsyms_on_each_match_symbol");
     if (!kallsyms_on_each_match_symbol_fn) {
-        pr_warn("kallsyms_on_each_match_symbol not found!\\n");
+        pr_warn("kallsyms_on_each_match_symbol not found!\n");
     }
 #endif
 }
