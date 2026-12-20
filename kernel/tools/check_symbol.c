@@ -123,8 +123,6 @@ int main(int argc, char *argv[])
 
     Elf64_Shdr *ko_symtab = find_symtab(&ko_elf);
     Elf64_Shdr *vmlinux_symtab = find_symtab(&vmlinux);
-    Elf64_Shdr *ko_version_sec = find_section(&ko_elf, "__versions");
-
     if (!ko_symtab) {
         fprintf(stderr, "Error: No symbol table found in %s\n", ko_path);
         close_elf(&ko_elf);
@@ -139,20 +137,12 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    if (!ko_version_sec) {
-        fprintf(stderr, "Error: No __versions section found in %s\n", ko_path);
-        close_elf(&ko_elf);
-        close_elf(&vmlinux);
-        return 1;
-    }
-
-    if (ko_version_sec->sh_size != 0) {
-        fprintf(stderr, "Error: __versions section in %s must have size 0 (actual=%llu)\n", ko_path,
-                (unsigned long long)ko_version_sec->sh_size);
-        close_elf(&ko_elf);
-        close_elf(&vmlinux);
-        return 1;
-    }
+    /*
+     * CONFIG_MODVERSIONS kernels contain a non-empty __versions section.
+     * Kbuild/modpost validates those CRCs against Module.symvers; this
+     * utility independently checks that every undefined module symbol
+     * exists in the target vmlinux, so do not reject versioned modules.
+     */
 
     char *ko_strtab = (char *)ko_elf.data + ko_elf.shdr[ko_symtab->sh_link].sh_offset;
     char *vmlinux_strtab = (char *)vmlinux.data + vmlinux.shdr[vmlinux_symtab->sh_link].sh_offset;
