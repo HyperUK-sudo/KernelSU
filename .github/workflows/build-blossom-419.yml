@@ -41,14 +41,14 @@ jobs:
             CC=clang-14 LD=ld.lld-14 AR=llvm-ar-14 NM=llvm-nm-14 \
             OBJCOPY=llvm-objcopy-14 STRIP=llvm-strip-14 \
             CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- \
-            blossom_defconfig
+            stock_defconfig
 
           echo "=== Kernel configuration ==="
           grep -E '^(CONFIG_(MODULES|MODVERSIONS|KPROBES|KALLSYMS|KALLSYMS_ALL|EXT4_FS|SECURITY_SELINUX|LTO_CLANG))=' blossom/.config || true
 
           for option in CONFIG_MODULES CONFIG_KPROBES CONFIG_KALLSYMS CONFIG_EXT4_FS; do
             grep -q "^${option}=y$" blossom/.config || {
-              echo "::error::Required kernel option ${option}=y is missing from blossom_defconfig"
+              echo "::error::Required kernel option ${option}=y is missing from stock_defconfig"
               exit 1
             }
           done
